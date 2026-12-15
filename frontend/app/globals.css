@@ -1,18 +1,54 @@
 @import "tailwindcss";
 
+/*
+  Design tokens.
+  Every --color-* becomes utilities: bg-accent, text-muted, border-border, ...
+  Every --font-*  becomes font-sans / font-mono.
+  Every --radius-* becomes rounded-card / rounded-control.
+  "inline" lets the font tokens point at the variables next/font sets on <html>.
+*/
 @theme inline {
-    
-  --color-body: #ffffffd9;
-  --color-grey: #8a857c;
-  --color-nav-surface: #f3f0e6;
-  --color-nav-fg: #1a1a1a;
+  /* ── Neutrals ─────────────────────────────── */
+  --color-page: #faf8f3;    /* app background, inset panels, link pills */
+  --color-surface: #ffffff; /* cards, secondary buttons, navbar */
+  --color-subtle: #f3f0e7;  /* active nav pill, tags, neutral badges, inactive date chips */
+  --color-border: #ebe8df;  /* card outlines, dividers, progress tracks */
+  --color-ink: #14110d;     /* headings, body text */
+  --color-muted: #89857d;   /* secondary text, mono labels, timestamps */
 
-  /*general components*/
-  --color-surface: #ffffff;
+  /* ── Brand ────────────────────────────────── */
+  --color-accent: #bc694a;      /* primary buttons, links, today marker, toggles */
+  --color-accent-2: #d08569;    /* lighter accent (2nd segment in bars) */
+  --color-accent-soft: #f7eae5; /* icon tiles, shoot chips */
+  --color-accent-ink: #7f452f;  /* text on accent-soft */
+
+  /* ── Status ───────────────────────────────── */
+  --color-success: #54a271;
+  --color-success-soft: #ebf4ed;
+  --color-success-ink: #306243;
+
+  --color-warning: #d1a34e;
+  --color-warning-soft: #f8f0e3;
+  --color-warning-ink: #675022;
+
+  --color-info: #4e7bbb;
+  --color-info-soft: #e7edf7;
+  --color-info-ink: #284267;
+
+  --color-danger-soft: #f9ebe6;
+  --color-danger-ink: #703b2c;
+
+  /* ── Type ─────────────────────────────────── */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* ── Shape ────────────────────────────────── */
+  --radius-card: 14px;
+  --radius-control: 8px;
 }
 
 body {
-  background-color: #faf8f3;
-  color: #171717;
-  font-family: Segoe UI;
+  background-color: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }

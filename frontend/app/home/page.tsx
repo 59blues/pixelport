@@ -1,102 +1,36 @@
-import WelcomeBanner from "@/components/WelcomeBanner";
-import StatCard from "@/components/StatCard";
-import UpcomingShoots, { Shoot } from "@/components/UpcomingShoots";
-import QuickActions, { Action } from "@/components/QuickActions";
-import { Upload, User, Download, Image } from "lucide-react";
-
-const dummyShoots: Shoot[] = [
-  {
-    title: "Aiko & Hames — Wedding",
-    date: { day: "24", month: "Jul" },
-    venue: "Riverside Park",
-    time: "6:00 PM",
-    daysAway: "2 days away",
-    avatarUrl: "/avatars/client1.jpg",
-  },
-  {
-    title: "Lerato — Potrait session ",
-    date: { day: "27", month: "Jul" },
-    venue: "Studio B",
-    time: "10:00 AM",
-    daysAway: "5 days away",
-    avatarUrl: "/avatars/client2.jpg",
-  },
-];
-
-const dummyActions: Action[] = [
-  {
-    icon: Upload,
-    title: "Upload Photos",
-    description: "Raw or JPEG",
-  },
-  {
-    icon: User,
-    title: "Add Client",
-    description: "Name + email",
-  },
-  {
-    icon: Download,
-    title: "Send Delivery",
-    description: "Secure link",
-  },
-  {
-    icon: Image,
-    title: "New Portfolio",
-    description: "From a project",
-  },
-];
+// ✅ Finished — the page only arranges components and hands them data.
+// When the backend is ready, swap the mock imports for a fetch here; the components stay the same.
+import WelcomeBanner from "@/components/home/WelcomeBanner";
+import StatCard from "@/components/ui/StatCard";
+import UpcomingShoots from "@/components/home/UpcomingShoots";
+import NeedsAttention from "@/components/home/NeedsAttention";
+import RecentActivity from "@/components/home/RecentActivity";
+import { user, summary, stats, shoots, attention, activity } from "@/lib/mock/home";
 
 export default function HomePage() {
   return (
-    <div className="p-10">
-      <WelcomeBanner
-        user="Darren"
-        projectCount={8}
-        photoCount={12}
-        galleryCount={3}
-      />
+    // max-w-7xl (1280px) instead of 5xl (1024px): fills the space beside the sidebar
+    // on a laptop/desktop, but stops lines getting absurdly long on ultra-wide monitors.
+    <main className="mx-auto w-full max-w-7xl px-6 py-8 lg:px-10 flex flex-col gap-6">
+      <WelcomeBanner name={user.name} avatarUrl={user.avatarUrl} {...summary} />
 
-      <div className="flex gap-4 mt-6">
-        <StatCard
-          title="Active Projects"
-          value="8"
-          delta="+2 this month"
-          isPositive={true}
-        />
-
-        <StatCard
-          title="Profile Views (30D)"
-          value="14.6K"
-          delta="23% vs last period"
-          isPositive={true}
-        />
-
-        <StatCard
-          title="Open Inquiries"
-          value="6"
-          delta="3 new this week"
-          isPositive={true}
-        />
-
-        <StatCard
-          title="Revenue (MTD)"
-          value="$8400"
-          delta="18% vs May"
-          isPositive={true}
-        />
+      {/* 4 stat cards: 2 columns on phones, 4 on desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {stats.map((stat) => (
+          <StatCard key={stat.label} stat={stat} />
+        ))}
       </div>
 
-      <div className="grid grid-cols-[2fr_1fr] gap-1 mt-6">
-        <div className="flex flex-col gap-4">
-          <UpcomingShoots shoots={dummyShoots} />
-          {/* NeedsAttention goes here later */}
+      {/* Main area: work to do on the left (2/3), what's happened on the right (1/3). Stacks below lg.
+          Grid items stretch to the row's height by default, so the right column is as tall as the
+          left one — RecentActivity fills it (h-full on its Card) and ends level with NeedsAttention. */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 flex flex-col gap-6">
+          <UpcomingShoots shoots={shoots} />
+          <NeedsAttention items={attention} />
         </div>
-        <div className="flex flex-col gap-4">
-          <QuickActions actions={dummyActions} />
-          {/* RecentActivity goes here later */}
-        </div>
+        <RecentActivity activities={activity} />
       </div>
-
-    </div>
+    </main>
   );
 }

@@ -80,7 +80,7 @@ export default function AuthForm() {
 
         <button
           type="submit"
-          className="mt-2 bg-nav-base text-white rounded-md py-2 text-sm font-medium hover:opacity-90 transition-opacity"
+          className="mt-2 bg-accent text-white rounded-md py-2 text-sm font-medium hover:opacity-90 transition-opacity"
         >
           Sign Up
         </button>
