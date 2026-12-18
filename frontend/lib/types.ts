@@ -34,6 +34,34 @@ export type AttentionItem = {
   thumbnailUrl?: string;
 };
 
+// ── Portfolios ──────────────────────────────────────────────
+// Plain data only (strings, numbers, no icons/JSX): portfolios get passed into a
+// Client Component (PortfolioBrowser), and only serializable props can cross that boundary.
+
+export type PortfolioStatus = "published" | "private" | "draft";
+
+export type Portfolio = {
+  id: string;
+  title: string;          // "Lisbon Editorial · Spring"
+  status: PortfolioStatus;
+  photoCount: number;     // 67
+  updated: string;        // "2 days ago", "saved 5 min ago"
+  views?: number;         // only published portfolios have views
+  clientCount: number;    // 0 → card shows "No clients linked"
+  coverUrl?: string;
+};
+
+export type PinnedPortfolio = Portfolio & {
+  category: string;       // "Wedding"
+  date: string;           // "Jul 14, 2026"
+  publishedAgo: string;   // "2h ago"
+  size: string;           // "1.4 GB"
+  previewUrls: string[];  // small thumbnails next to the cover
+  selected: number;
+  approved: number;
+  comments: number;
+};
+
 export type ActivityKind = "download" | "selection" | "upload" | "email" | "client";
 
 export type Activity = {

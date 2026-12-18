@@ -1,6 +1,4 @@
-// ✅ Finished — the little coloured pill: "● Active", "● Expiring", "● In 7 days"...
 import { ReactNode } from "react";
-
 export type Tone = "neutral" | "success" | "warning" | "info" | "danger";
 
 // Tailwind only generates classes it can see written out in full in your code.
